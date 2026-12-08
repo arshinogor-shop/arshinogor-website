@@ -2,141 +2,417 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ARSHINOGOR.SHOP - Online Shopping</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f8f8f8;
-      color: #222;
-    }
-    header {
-      background: #7025a8;
-      color: white;
-      padding: 22px 15px;
-      text-align: center;
-    }
-    header h1 { margin: 0; }
-    nav {
-      background: #4b176f;
-      padding: 14px;
-      text-align: center;
-    }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 0 12px;
-    }
-    .hero {
-      background: linear-gradient(120deg,#7025a8,#e34b9b);
-      color: white;
-      text-align: center;
-      padding: 65px 15px;
-    }
-    .hero h2 { font-size: 32px; }
-    .hero p { font-size: 17px; }
-    .btn {
-      display: inline-block;
-      background: white;
-      color: #7025a8;
-      padding: 13px 25px;
-      border-radius: 7px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    .products {
-      padding: 35px 15px;
-      max-width: 1000px;
-      margin: auto;
-    }
-    .products h2 { text-align: center; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-      gap: 20px;
-    }
-    .card {
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      text-align: center;
-      box-shadow: 0 2px 12px #00000012;
-    }
-    .product-icon { font-size: 65px; }
-    .price {
-      color: #7025a8;
-      font-weight: bold;
-      font-size: 20px;
-    }
-    footer {
-      background: #25202b;
-      color: white;
-      text-align: center;
-      padding: 25px;
-      margin-top: 35px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARSHINOGOR.SHOP | Online Shopping</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f7f7fa;
+ color:#24212b;
+}
+header{
+ background:#7025a8;
+ color:white;
+ padding:18px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:23px;font-weight:bold}
+header button{
+ background:white;color:#7025a8;
+ border:0;padding:11px 17px;
+ border-radius:7px;font-weight:bold;
+ cursor:pointer;
+}
+nav{
+ background:#4b176f;
+ padding:13px;
+ text-align:center;
+}
+nav a{
+ color:white;text-decoration:none;
+ margin:0 12px;font-size:14px;
+}
+.hero{
+ padding:65px 15px;
+ text-align:center;
+ color:white;
+ background:linear-gradient(120deg,#7025a8,#e34b9b);
+}
+.hero h1{font-size:34px}
+.hero p{font-size:17px}
+.btn{
+ display:inline-block;
+ background:#fff;color:#7025a8;
+ padding:13px 22px;
+ border-radius:7px;
+ text-decoration:none;
+ font-weight:bold;
+ border:0;cursor:pointer;
+}
+.container{
+ max-width:1100px;
+ margin:auto;padding:35px 15px;
+}
+.section-title{text-align:center;margin-bottom:25px}
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.card{
+ background:white;
+ border-radius:12px;
+ overflow:hidden;
+ box-shadow:0 3px 14px #00000012;
+ padding-bottom:17px;
+ text-align:center;
+}
+.product-image{
+ width:100%;height:190px;
+ object-fit:cover;
+ background:#eee;
+}
+.card h3{margin:14px 5px 7px}
+.card p{color:#777;font-size:14px}
+.price{
+ color:#7025a8!important;
+ font-size:20px!important;
+ font-weight:bold;
+}
+.add-btn{
+ background:#7025a8;color:white;
+ border:0;padding:12px 20px;
+ border-radius:7px;
+ cursor:pointer;font-weight:bold;
+}
+.add-btn:hover{background:#4b176f}
+.cart-box,.checkout-box{
+ background:white;
+ border-radius:12px;
+ padding:20px;
+ margin-top:20px;
+ box-shadow:0 2px 12px #00000010;
+}
+.cart-item{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+ border-bottom:1px solid #eee;
+ padding:12px 0;
+ flex-wrap:wrap;
+}
+.qty button{
+ padding:5px 10px;
+ border:0;background:#eee;
+ border-radius:5px;cursor:pointer;
+}
+.remove-btn{
+ color:#d22;background:#fff;
+ border:1px solid #d22;
+ padding:6px 10px;border-radius:5px;
+ cursor:pointer;
+}
+.total{
+ font-size:21px;font-weight:bold;
+ color:#7025a8;
+ text-align:right;margin-top:18px;
+}
+input,textarea{
+ width:100%;padding:13px;
+ margin:8px 0 15px;
+ border:1px solid #ddd;
+ border-radius:7px;
+ font-size:15px;
+}
+textarea{min-height:85px;resize:vertical}
+.checkout-btn{
+ width:100%;padding:15px;
+ background:#159b55;color:white;
+ border:0;border-radius:8px;
+ font-size:17px;font-weight:bold;
+ cursor:pointer;
+}
+.empty{text-align:center;color:#777;padding:15px}
+footer{
+ background:#25202b;color:white;
+ text-align:center;padding:30px 15px;
+ margin-top:30px;
+}
+footer a{color:white}
+.hidden{display:none}
+@media(max-width:600px){
+ header{justify-content:center;text-align:center}
+ .hero h1{font-size:27px}
+ nav a{margin:0 7px}
+}
+</style>
 </head>
+
 <body>
 
 <header>
-  <h1>ARSHINOGOR.SHOP</h1>
-  <p>Your Trusted Online Shopping Store</p>
+ <div class="logo">🛍️ ARSHINOGOR.SHOP</div>
+ <button onclick="showCart()">
+  🛒 Cart (<span id="cartCount">0</span>)
+ </button>
 </header>
 
 <nav>
-  <a href="#home">Home</a>
-  <a href="#products">Products</a>
-  <a href="#contact">Contact</a>
+ <a href="#home">Home</a>
+ <a href="#products">Products</a>
+ <a href="#cart">Cart</a>
+ <a href="#contact">Contact</a>
 </nav>
 
 <section class="hero" id="home">
-  <h2>Welcome to Arshinogor</h2>
-  <p>আপনার পছন্দের পণ্য কিনুন সহজেই!</p>
-  <a href="#products" class="btn">Shop Now</a>
+ <h1>Welcome to ARSHINOGOR</h1>
+ <p>আপনার পছন্দের পণ্য কিনুন সহজেই!</p>
+ <a href="#products" class="btn">Shop Now</a>
 </section>
 
-<section class="products" id="products">
-  <h2>Our Products</h2>
-  <div class="grid">
+<section class="container" id="products">
+ <h2 class="section-title">✨ Our Products</h2>
 
-    <div class="card">
-      <div class="product-icon">👗</div>
-      <h3>Fashion Collection</h3>
-      <p>সুন্দর ও আকর্ষণীয় ফ্যাশন কালেকশন</p>
-      <p class="price">৳ ১,০০০</p>
-    </div>
+ <div class="products">
 
-    <div class="card">
-      <div class="product-icon">👜</div>
-      <h3>Fashion Bag</h3>
-      <p>আধুনিক ডিজাইনের ব্যাগ</p>
-      <p class="price">৳ ৮০০</p>
-    </div>
-
-    <div class="card">
-      <div class="product-icon">💍</div>
-      <h3>Accessories</h3>
-      <p>আকর্ষণীয় ফ্যাশন এক্সেসরিজ</p>
-      <p class="price">৳ ৫০০</p>
-    </div>
-
+  <div class="card">
+   <img class="product-image"
+   src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600"
+   alt="Fashion Collection">
+   <h3>Fashion Collection</h3>
+   <p>সুন্দর ফ্যাশন কালেকশন</p>
+   <p class="price">৳ ১০০০</p>
+   <button class="add-btn"
+   onclick="addToCart(1)">
+   Add to Cart
+   </button>
   </div>
+
+  <div class="card">
+   <img class="product-image"
+   src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"
+   alt="Fashion Bag">
+   <h3>Fashion Bag</h3>
+   <p>আধুনিক ডিজাইনের ব্যাগ</p>
+   <p class="price">৳ ৮০০</p>
+   <button class="add-btn"
+   onclick="addToCart(2)">
+   Add to Cart
+   </button>
+  </div>
+
+  <div class="card">
+   <img class="product-image"
+   src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600"
+   alt="Fashion Accessories">
+   <h3>Fashion Accessories</h3>
+   <p>আকর্ষণীয় ফ্যাশন এক্সেসরিজ</p>
+   <p class="price">৳ ৫০০</p>
+   <button class="add-btn"
+   onclick="addToCart(3)">
+   Add to Cart
+   </button>
+  </div>
+
+ </div>
+</section>
+
+<section class="container" id="cart">
+ <h2 class="section-title">🛒 Shopping Cart</h2>
+
+ <div class="cart-box">
+  <div id="cartItems">
+   <p class="empty">আপনার Cart এখন খালি।</p>
+  </div>
+
+  <div class="total">
+   মোট: ৳ <span id="total">0</span>
+  </div>
+ </div>
+
+ <div class="checkout-box" id="checkout">
+  <h2>📦 Checkout</h2>
+  <p>অর্ডার করতে নিচের তথ্য পূরণ করুন।</p>
+
+  <form onsubmit="placeOrder(event)">
+   <label>আপনার নাম</label>
+   <input id="customerName"
+   type="text" placeholder="আপনার নাম লিখুন" required>
+
+   <label>মোবাইল নম্বর</label>
+   <input id="customerPhone"
+   type="tel" placeholder="01XXXXXXXXX"
+   pattern="01[0-9]{9}" required>
+
+   <label>সম্পূর্ণ ঠিকানা</label>
+   <textarea id="customerAddress"
+   placeholder="আপনার ঠিকানা লিখুন" required></textarea>
+
+   <button class="checkout-btn" type="submit">
+    WhatsApp-এ অর্ডার করুন
+   </button>
+  </form>
+ </div>
 </section>
 
 <footer id="contact">
-  <h2>ARSHINOGOR.SHOP</h2>
-  <p>আমাদের সাথে যোগাযোগ করুন</p>
-  <a class="btn"
-     href="https://www.facebook.com/arshinogorgroup"
-     target="_blank">
-     Contact Us
-  </a>
-  <p>© 2026 Arshinogor. All Rights Reserved.</p>
+ <h2>ARSHINOGOR.SHOP</h2>
+ <p>Your Trusted Online Shopping Store</p>
+ <p>Facebook: Arshinogor Group</p>
+ <p>© 2026 Arshinogor. All Rights Reserved.</p>
 </footer>
+
+<script>
+const products = [
+ {id:1,name:"Fashion Collection",price:1000},
+ {id:2,name:"Fashion Bag",price:800},
+ {id:3,name:"Fashion Accessories",price:500}
+];
+
+let cart = [];
+
+function addToCart(id){
+ const product=products.find(p=>p.id===id);
+ const item=cart.find(p=>p.id===id);
+
+ if(item){
+  item.qty++;
+ }else{
+  cart.push({...product,qty:1});
+ }
+
+ updateCart();
+ alert(product.name+" Cart-এ যোগ হয়েছে!");
+}
+
+function updateCart(){
+ const box=document.getElementById("cartItems");
+ const total=document.getElementById("total");
+ const count=document.getElementById("cartCount");
+
+ count.textContent=cart.reduce((s,p)=>s+p.qty,0);
+
+ if(cart.length===0){
+  box.innerHTML='<p class="empty">আপনার Cart এখন খালি।</p>';
+  total.textContent="0";
+  return;
+ }
+
+ let sum=0;
+ box.innerHTML="";
+
+ cart.forEach(item=>{
+  sum+=item.price*item.qty;
+
+  const row=document.createElement("div");
+  row.className="cart-item";
+
+  const name=document.createElement("strong");
+  name.textContent=item.name;
+
+  const price=document.createElement("span");
+  price.textContent="৳ "+(item.price*item.qty);
+
+  const qty=document.createElement("div");
+  qty.className="qty";
+
+  const minus=document.createElement("button");
+  minus.textContent="-";
+  minus.onclick=()=>changeQty(item.id,-1);
+
+  const number=document.createElement("span");
+  number.textContent=" "+item.qty+" ";
+
+  const plus=document.createElement("button");
+  plus.textContent="+";
+  plus.onclick=()=>changeQty(item.id,1);
+
+  const remove=document.createElement("button");
+  remove.className="remove-btn";
+  remove.textContent="Remove";
+  remove.onclick=()=>removeItem(item.id);
+
+  qty.append(minus,number,plus);
+  row.append(name,price,qty,remove);
+  box.appendChild(row);
+ });
+
+ total.textContent=sum.toLocaleString("en-IN");
+}
+
+function changeQty(id,change){
+ const item=cart.find(p=>p.id===id);
+ if(!item)return;
+
+ item.qty+=change;
+
+ if(item.qty<=0){
+  removeItem(id);
+ }else{
+  updateCart();
+ }
+}
+
+function removeItem(id){
+ cart=cart.filter(p=>p.id!==id);
+ updateCart();
+}
+
+function showCart(){
+ document.getElementById("cart").scrollIntoView({
+  behavior:"smooth"
+ });
+}
+
+function placeOrder(event){
+ event.preventDefault();
+
+ if(cart.length===0){
+  alert("প্রথমে Cart-এ পণ্য যোগ করুন!");
+  return;
+ }
+
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+
+ let total=0;
+ let message="*ARSHINOGOR.SHOP - NEW ORDER*%0A%0A";
+
+ message="*ARSHINOGOR.SHOP - NEW ORDER*%0A%0A";
+ message+="Customer: "+name+"%0A";
+ message+="Phone: "+phone+"%0A";
+ message+="Address: "+address+"%0A%0A";
+ message+="*Order Details:*%0A";
+
+ cart.forEach(item=>{
+  const subtotal=item.price*item.qty;
+  total+=subtotal;
+  message+=item.name+" x "+item.qty+
+  " = Tk "+subtotal+"%0A";
+ });
+
+ message+="%0A*Total: Tk "+total+"*";
+ message+="%0A%0APlease confirm my order.";
+
+ const whatsappNumber="8801868144953";
+ const url="https://wa.me/"+whatsappNumber+
+ "?text="+encodeURIComponent(
+  message.replaceAll("%0A","\n")
+ );
+
+ window.open(url,"_blank");
+}
+
+updateCart();
+</script>
 
 </body>
 </html>
